@@ -1,7 +1,10 @@
-# ckksml-seal
+# any-seal
 
-Portable wheels of the [Microsoft SEAL](https://github.com/microsoft/SEAL) Python bindings
-([SEAL-Python](https://github.com/Huelse/SEAL-Python)), built for [ckksml](https://github.com/ckksml/ckksml).
+[Microsoft SEAL](https://github.com/microsoft/SEAL) for Python, through the bindings
+[SEAL-Python](https://github.com/Huelse/SEAL-Python), installed with pip on Linux, Windows and macOS.
+
+It was first made for [ckksml](https://github.com/ckksml/ckksml), but it does not depend on it and can be used in any
+project. It is not an official package of Microsoft SEAL or SEAL-Python.
 
 The `seal-python` package on PyPI has wheels for Linux x86-64, Windows and Apple silicon. This repository compiles
 the same bindings, on a newer release of SEAL, for more systems:
@@ -16,8 +19,7 @@ the same bindings, on a newer release of SEAL, for more systems:
 
 ## Why this package exists
 
-We made it for the ckksml project, so that ckksml runs on more platforms without waiting for the official packages
-to cover them. It does not depend on ckksml, so it may be useful to you too:
+ckksml had to run on platforms that the official packages do not cover yet. The same wheels are useful elsewhere:
 
 - **SEAL in Python on Linux ARM64 and Intel Macs**, without compiling anything.
 - **A recent SEAL**: its bug fixes and faster operations, with the API of `seal-python`.
@@ -41,15 +43,15 @@ them, and report problems of these wheels here rather than to them.
 ## Installation
 
 ```bash
-pip install ckksml-seal
+pip install any-seal
 ```
 
 The first release on PyPI is in preparation; until then this command does not find the package.
 
-The module is `ckksml_seal`, with the same API as `seal`:
+The module is `any_seal`, with the same API as `seal`:
 
 ```python
-import ckksml_seal as seal
+import any_seal as seal
 
 parms = seal.EncryptionParameters(seal.scheme_type.ckks)
 parms.set_poly_modulus_degree(8192)
@@ -58,7 +60,7 @@ context = seal.SEALContext(parms)
 ```
 
 It can be installed next to `seal-python`, but one process can import only one of the two: both register the same
-C++ types. ckksml uses `ckksml-seal` when it is installed.
+C++ types. ckksml uses `any-seal` when it is installed.
 
 ## Versions
 

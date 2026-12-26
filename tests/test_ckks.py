@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-import ckksml_seal as seal
+import any_seal as seal
 
 SCALE = 2.0**40
 X = [0.25, 0.5, -1.0, 2.0, 1.5, -0.75, 0.0, 3.0]

@@ -13,7 +13,7 @@ from ckksml.ckks.libraries import get_library  # noqa: E402
 from ckksml.sklearn import LogisticRegression, RandomForestClassifier  # noqa: E402
 
 library = get_library("seal")
-assert library.distribution == "ckksml-seal", library.distribution
+assert library.distribution == "any-seal", library.distribution
 
 X, y = load_breast_cancer(return_X_y=True)
 X_train, X_test, y_train, _ = train_test_split(X, y, test_size=0.2, random_state=0)
@@ -27,4 +27,4 @@ for model in (LogisticRegression(max_iter=5000), RandomForestClassifier(n_estima
     print(f"{type(model).__name__}: max |execute - simulate| = {error:.1e}")
     assert error < 1e-3, error
 
-print("ckksml", ckksml.__version__, "on ckksml-seal", library.version(), ": ok")
+print("ckksml", ckksml.__version__, "on any-seal", library.version(), ": ok")
