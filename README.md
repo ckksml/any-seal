@@ -1,9 +1,15 @@
 # any-seal
 
+[![Wheels](https://github.com/kanokobo/any-seal/actions/workflows/wheels.yml/badge.svg?branch=main&event=push)](https://github.com/kanokobo/any-seal/actions/workflows/wheels.yml?query=branch%3Amain)
+[![Microsoft SEAL version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkanokobo%2Fany-seal%2Fmain%2Fversions.env&search=SEAL_TAG%3Dv%28.%2B%29&replace=%241&label=Microsoft%20SEAL&color=blue)](https://github.com/microsoft/SEAL/releases)
+[![Python 3.12 | 3.13 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/kanokobo/any-seal#readme)
+[![Platforms: Linux | Windows | macOS](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-blue)](https://github.com/kanokobo/any-seal#readme)
+[![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](https://github.com/kanokobo/any-seal/blob/main/LICENSE)
+
 [Microsoft SEAL](https://github.com/microsoft/SEAL) for Python, through the bindings
 [SEAL-Python](https://github.com/Huelse/SEAL-Python), installed with pip on Linux, Windows and macOS.
 
-It was first made for [ckksml](https://github.com/ckksml/ckksml), but it does not depend on it and can be used in any
+It was first made for [ckksml](https://github.com/kanokobo/ckksml), but it does not depend on it and can be used in any
 project. It is not an official package of Microsoft SEAL or SEAL-Python.
 
 The `seal-python` package on PyPI has wheels for Linux x86-64, Windows and Apple silicon. This repository compiles
