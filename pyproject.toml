@@ -3,9 +3,9 @@ requires = ["scikit-build-core>=0.11", "pybind11>=2.13"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "ckksml-seal"
+name = "any-seal"
 version = "4.7.3"
-description = "The Microsoft SEAL Python bindings as portable wheels for Linux, Windows and macOS, used by ckksml"
+description = "Microsoft SEAL for Python on Linux, Windows and macOS (not an official SEAL package)"
 readme = "README.md"
 license = "BSD-2-Clause AND MIT AND BSD-3-Clause"
 license-files = ["LICENSE", "licenses/*"]
@@ -29,15 +29,14 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://ckksml.org"
-Source = "https://github.com/ckksml/ckksml-seal"
+Homepage = "https://github.com/ckksml/any-seal"
 "Microsoft SEAL" = "https://github.com/microsoft/SEAL"
 "SEAL-Python" = "https://github.com/Huelse/SEAL-Python"
 
 [tool.scikit-build]
 minimum-version = "build-system.requires"
 cmake.build-type = "Release"
-wheel.packages = ["src/ckksml_seal"]
+wheel.packages = ["src/any_seal"]
 sdist.exclude = ["build-src"]
 
 [tool.cibuildwheel]

@@ -74,7 +74,7 @@ jobs:
         # the wheel from this run only, never one from PyPI
         run: |
           python -m pip install numpy pytest
-          python -m pip install --no-index --find-links dist ckksml-seal
+          python -m pip install --no-index --find-links dist any-seal
       - name: CKKS tests
         # outside the checkout, so that the installed package is the one imported
         run: cp -r tests ci versions.env "$RUNNER_TEMP" && cd "$RUNNER_TEMP" && python -m pytest -q tests
@@ -109,7 +109,7 @@ jobs:
         # the wheel from this run only, never one from PyPI
         run: |
           python -m pip install numpy pytest
-          python -m pip install --no-index --find-links dist ckksml-seal
+          python -m pip install --no-index --find-links dist any-seal
       - name: CKKS tests
         # outside the checkout, so that the installed package is the one imported
         run: cp -r tests ci versions.env "$RUNNER_TEMP" && cd "$RUNNER_TEMP" && python -m pytest -q tests
@@ -144,7 +144,7 @@ jobs:
         # the wheel from this run only, never one from PyPI
         run: |
           python -m pip install numpy pytest
-          python -m pip install --no-index --find-links dist ckksml-seal
+          python -m pip install --no-index --find-links dist any-seal
       - name: CKKS tests
         # outside the checkout, so that the installed package is the one imported
         run: cp -r tests ci versions.env "$RUNNER_TEMP" && cd "$RUNNER_TEMP" && python -m pytest -q tests
@@ -179,7 +179,7 @@ jobs:
         # the wheel from this run only, never one from PyPI
         run: |
           python -m pip install numpy pytest
-          python -m pip install --no-index --find-links dist ckksml-seal
+          python -m pip install --no-index --find-links dist any-seal
       - name: CKKS tests
         # outside the checkout, so that the installed package is the one imported
         run: cp -r tests ci versions.env "$RUNNER_TEMP" && cd "$RUNNER_TEMP" && python -m pytest -q tests
@@ -227,7 +227,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           grep -q "^version = \"${version}\"$" pyproject.toml
-          if ls dist | grep -v "^ckksml_seal-${version}-"; then echo "wheels of another version"; exit 1; fi
+          if ls dist | grep -v "^any_seal-${version}-"; then echo "wheels of another version"; exit 1; fi
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -235,7 +235,7 @@ jobs:
           source versions.env
           printf 'Microsoft SEAL %s and SEAL-Python %s.\n' "$SEAL_TAG" "$SEAL_PYTHON_TAG" > notes.md
           gh release create "${GITHUB_REF_NAME}" dist/*.whl --repo "${GITHUB_REPOSITORY}" \
-            --title "ckksml-seal ${GITHUB_REF_NAME#v}" --notes-file notes.md
+            --title "any-seal ${GITHUB_REF_NAME#v}" --notes-file notes.md
 
   pypi:
     if: >-

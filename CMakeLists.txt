@@ -1,8 +1,8 @@
 # Builds the SEAL-Python extension module against the static SEAL library made by ci/build_seal.py, and installs it as
-# ckksml_seal/seal.<ext>. The sources are those of SEAL-Python at SEAL_PYTHON_TAG (versions.env); only the package
-# name differs, so the module loads as ckksml_seal.seal.
+# any_seal/seal.<ext>. The sources are those of SEAL-Python at SEAL_PYTHON_TAG (versions.env); only the package
+# name differs, so the module loads as any_seal.seal.
 cmake_minimum_required(VERSION 3.20)
-project(ckksml_seal LANGUAGES CXX)
+project(any_seal LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -27,4 +27,4 @@ if(MSVC)
     target_compile_options(seal PRIVATE /utf-8 /bigobj)
 endif()
 
-install(TARGETS seal LIBRARY DESTINATION ckksml_seal)
+install(TARGETS seal LIBRARY DESTINATION any_seal)
