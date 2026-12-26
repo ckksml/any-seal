@@ -14,8 +14,18 @@ the same bindings, on a newer release of SEAL, for more systems:
 | macOS 11 or later, Intel | 3.12, 3.13, 3.14 |
 | macOS 11 or later, Apple silicon | 3.12, 3.13, 3.14 (built; published once tested on Apple silicon) |
 
-This is not an official project of Microsoft SEAL or SEAL-Python. The code is theirs, unchanged; only the packaging
-is ours.
+## Why this package exists
+
+We made it for the ckksml project, so that ckksml runs on more platforms without waiting for the official packages
+to cover them. If it is useful to you or your project, feel free to use it.
+
+It is not always identical to the official packages: it may combine newer releases, as it does now with SEAL-Python
+4.4.0 on SEAL 4.7.3, and when something does not yet build or work on one of the platforms, we may patch it here
+first. There are no patches at the moment; any will be listed in this repository. We follow the official releases: a
+weekly check looks for new ones, which we then build, test and adopt, dropping the patches they make unnecessary.
+
+This is not an official project of Microsoft SEAL or SEAL-Python. Both are the work of their authors: please credit
+them, and report problems of these wheels here rather than to them.
 
 ## Installation
 
