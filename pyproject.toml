@@ -29,7 +29,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ckksml/any-seal"
+Homepage = "https://github.com/kanokobo/any-seal"
 "Microsoft SEAL" = "https://github.com/microsoft/SEAL"
 "SEAL-Python" = "https://github.com/Huelse/SEAL-Python"
 
