@@ -42,6 +42,9 @@ def main():
     SRC.mkdir()
     clone("microsoft/SEAL", pins["SEAL_TAG"], SRC / "SEAL")
     clone("Huelse/SEAL-Python", pins["SEAL_PYTHON_TAG"], SRC / "SEAL-Python")
+    for name in ("SEAL", "SEAL-Python"):  # see patches/README.md
+        for patch in sorted((ROOT / "patches" / name).glob("*.patch")):
+            run("git", "-C", SRC / name, "apply", "--verbose", patch)
 
     # Same options as the seal-python package: no compression library and no Microsoft GSL, so that the extension
     # needs nothing but the C++ runtime. SEAL sets no machine-specific flags, so the wheels run on any processor of

@@ -21,8 +21,9 @@ to cover them. If it is useful to you or your project, feel free to use it.
 
 It is not always identical to the official packages: it may combine newer releases, as it does now with SEAL-Python
 4.4.0 on SEAL 4.7.3, and when something does not yet build or work on one of the platforms, we may patch it here
-first. There are no patches at the moment; any will be listed in this repository. We follow the official releases: a
-weekly check looks for new ones, which we then build, test and adopt, dropping the patches they make unnecessary.
+first. Such patches are ours, made ahead of the official releases, and are not official; each one is listed, with its
+reason, in [patches](patches), which has none at the moment. We follow the official releases: a weekly check looks
+for new ones, which we then build, test and adopt, dropping the patches they make unnecessary.
 
 This is not an official project of Microsoft SEAL or SEAL-Python. Both are the work of their authors: please credit
 them, and report problems of these wheels here rather than to them.
