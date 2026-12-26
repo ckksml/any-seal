@@ -12,7 +12,7 @@ the same bindings, on a newer release of SEAL, for more systems:
 | Linux ARM64, glibc 2.28 or later | 3.12, 3.13, 3.14 |
 | Windows 10 or later, x86-64 | 3.12, 3.13, 3.14 |
 | macOS 11 or later, Intel | 3.12, 3.13, 3.14 |
-| macOS 11 or later, Apple silicon | 3.12, 3.13, 3.14 (built; published once tested on Apple silicon) |
+| macOS 11 or later, Apple silicon | 3.12, 3.13, 3.14 |
 
 ## Why this package exists
 
@@ -75,13 +75,12 @@ SEAL-Python sources, gets a `.postN` suffix. The pinned releases are in [version
    wheels are built on an Intel Mac, the Apple silicon one by cross-compilation.
 3. On Windows, delvewheel adds the C++ runtime to the wheel. On the other systems the wheel needs nothing but the
    system's own libraries.
-4. Each wheel is installed on a clean machine (Debian containers on Linux, a fresh runner on Windows and on an Intel
-   Mac), where the [CKKS tests](tests) and an end-to-end run of ckksml with encrypted predictions must pass.
+4. Each wheel is installed on a clean machine (Debian containers on Linux, fresh runners on Windows and on Intel and
+   Apple silicon Macs), where the [CKKS tests](tests) and an end-to-end run of ckksml with encrypted predictions must pass.
 
-A version tag publishes the wheels only if every build and every test passed. The Apple silicon wheels are tested on
-an Apple silicon runner when the repository variable `MACOS_ARM64_TESTS` is `true`, and only tested wheels are
-published: until then a release leaves them out. [.github/workflows/upstream.yml](.github/workflows/upstream.yml)
-checks for new releases of SEAL and SEAL-Python every week and opens a pull request that builds and tests them.
+A version tag publishes the wheels only if every build and every test passed.
+[.github/workflows/upstream.yml](.github/workflows/upstream.yml) checks for new releases of SEAL and SEAL-Python every
+week, and builds and tests them on a branch.
 
 ## Building locally
 

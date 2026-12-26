@@ -2,8 +2,8 @@
 
 Reads the latest releases from the GitHub API. If either is newer than versions.env, rewrites versions.env and the
 package version in pyproject.toml (the SEAL version; .postN when only SEAL-Python changed), and prints the new package
-version (nothing when the pins are current). The upstream workflow then opens a pull request, whose CI builds and
-tests every wheel.
+version (nothing when the pins are current). The upstream workflow then builds and tests every wheel on a
+branch.
 """
 
 import json
