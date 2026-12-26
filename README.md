@@ -10,7 +10,7 @@
 [Microsoft SEAL](https://github.com/microsoft/SEAL) for Python, through the bindings
 [SEAL-Python](https://github.com/Huelse/SEAL-Python), installed with pip on Linux, Windows and macOS.
 
-It was first made for [ckksml](https://github.com/kanokobo/ckksml), but it does not depend on it and can be used in any
+It was first made for [ckksml](https://ckksml.org), but it does not depend on it and can be used in any
 project. It is not an official package of Microsoft SEAL or SEAL-Python.
 
 The `seal-python` package on PyPI has wheels for Linux x86-64, Windows and Apple silicon. This repository compiles
