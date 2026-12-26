@@ -37,8 +37,8 @@ first. Such patches are ours, made ahead of the official releases, and are not o
 reason, in [patches](patches), which has none at the moment. We follow the official releases: a weekly check looks
 for new ones, which we then build, test and adopt, dropping the patches they make unnecessary.
 
-This is not an official project of Microsoft SEAL or SEAL-Python. Both are the work of their authors: please credit
-them, and report problems of these wheels here rather than to them.
+Microsoft SEAL and SEAL-Python are the work of their authors: please credit them, and report problems of these wheels
+here rather than to them.
 
 ## Installation
 
@@ -78,7 +78,8 @@ SEAL-Python sources, gets a `.postN` suffix. The pinned releases are in [version
 3. On Windows, delvewheel adds the C++ runtime to the wheel. On the other systems the wheel needs nothing but the
    system's own libraries.
 4. Each wheel is installed on a clean machine (Debian containers on Linux, fresh runners on Windows and on Intel and
-   Apple silicon Macs), where the [CKKS tests](tests) and an end-to-end run of ckksml with encrypted predictions must pass.
+   Apple silicon Macs), where the [tests of every scheme](tests) (CKKS, BFV and BGV) and encrypted predictions with
+   ckksml must pass.
 
 A version tag publishes the wheels only if every build and every test passed.
 [.github/workflows/upstream.yml](.github/workflows/upstream.yml) checks for new releases of SEAL and SEAL-Python every
