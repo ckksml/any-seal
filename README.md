@@ -1,11 +1,11 @@
 # any-seal
 
 [![PyPI version](https://img.shields.io/pypi/v/any-seal)](https://pypi.org/project/any-seal/)
-[![Wheels](https://github.com/kanokobo/any-seal/actions/workflows/wheels.yml/badge.svg?branch=main&event=push)](https://github.com/kanokobo/any-seal/actions/workflows/wheels.yml?query=branch%3Amain)
-[![Microsoft SEAL version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkanokobo%2Fany-seal%2Fmain%2Fversions.env&search=SEAL_TAG%3Dv%28.%2B%29&replace=%241&label=Microsoft%20SEAL&color=blue)](https://github.com/microsoft/SEAL/releases)
-[![Python 3.12 | 3.13 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/kanokobo/any-seal#readme)
-[![Platforms: Linux | Windows | macOS](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-blue)](https://github.com/kanokobo/any-seal#readme)
-[![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](https://github.com/kanokobo/any-seal/blob/main/LICENSE)
+[![Wheels](https://github.com/enkando/any-seal/actions/workflows/wheels.yml/badge.svg?branch=main&event=push)](https://github.com/enkando/any-seal/actions/workflows/wheels.yml?query=branch%3Amain)
+[![Microsoft SEAL version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fenkando%2Fany-seal%2Fmain%2Fversions.env&search=SEAL_TAG%3Dv%28.%2B%29&replace=%241&label=Microsoft%20SEAL&color=blue)](https://github.com/microsoft/SEAL/releases)
+[![Python 3.12 | 3.13 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/enkando/any-seal#readme)
+[![Platforms: Linux | Windows | macOS](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-blue)](https://github.com/enkando/any-seal#readme)
+[![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](https://github.com/enkando/any-seal/blob/main/LICENSE)
 
 [Microsoft SEAL](https://github.com/microsoft/SEAL) for Python, through the bindings
 [SEAL-Python](https://github.com/Huelse/SEAL-Python), installed with pip on Linux, Windows and macOS.
@@ -41,7 +41,7 @@ find it.
 It is not always identical to the official packages: it may combine newer releases, as it does now with SEAL-Python
 4.4.0 on SEAL 4.7.3, and when something does not yet build or work on one of the platforms, we may patch it here
 first. Such patches are ours, made ahead of the official releases, and are not official; each one is listed, with its
-reason, in [patches](https://github.com/kanokobo/any-seal/blob/main/patches), which has none at the moment. We follow the official releases: a weekly check looks
+reason, in [patches](https://github.com/enkando/any-seal/blob/main/patches), which has none at the moment. We follow the official releases: a weekly check looks
 for new ones, which we then build, test and adopt, dropping the patches they make unnecessary.
 
 Microsoft SEAL and SEAL-Python are the work of their authors: please credit them, and report problems of these wheels
@@ -70,24 +70,24 @@ C++ types. ckksml uses `any-seal` when it is installed.
 ## Versions
 
 The package version is the Microsoft SEAL release it contains. A rebuild of the same release, for example with newer
-SEAL-Python sources, gets a `.postN` suffix. The pinned releases are in [versions.env](https://github.com/kanokobo/any-seal/blob/main/versions.env).
+SEAL-Python sources, gets a `.postN` suffix. The pinned releases are in [versions.env](https://github.com/enkando/any-seal/blob/main/versions.env).
 
 ## How the wheels are built
 
-[.github/workflows/wheels.yml](https://github.com/kanokobo/any-seal/blob/main/.github/workflows/wheels.yml) uses [cibuildwheel](https://cibuildwheel.pypa.io):
+[.github/workflows/wheels.yml](https://github.com/enkando/any-seal/blob/main/.github/workflows/wheels.yml) uses [cibuildwheel](https://cibuildwheel.pypa.io):
 
-1. [ci/build_seal.py](https://github.com/kanokobo/any-seal/blob/main/ci/build_seal.py) compiles SEAL at the pinned release, once per platform, as a static library
+1. [ci/build_seal.py](https://github.com/enkando/any-seal/blob/main/ci/build_seal.py) compiles SEAL at the pinned release, once per platform, as a static library
    without machine-specific instructions, so that the wheels run on any processor of their architecture.
-2. [CMakeLists.txt](https://github.com/kanokobo/any-seal/blob/main/CMakeLists.txt) compiles the SEAL-Python sources against it, once per Python version. Both macOS
+2. [CMakeLists.txt](https://github.com/enkando/any-seal/blob/main/CMakeLists.txt) compiles the SEAL-Python sources against it, once per Python version. Both macOS
    wheels are built on an Intel Mac, the Apple silicon one by cross-compilation.
 3. On Windows, delvewheel adds the C++ runtime to the wheel. On the other systems the wheel needs nothing but the
    system's own libraries.
 4. Each wheel is installed on a clean machine (Debian containers on Linux, fresh runners on Windows and on Intel and
-   Apple silicon Macs), where the [tests of every scheme](https://github.com/kanokobo/any-seal/blob/main/tests) (CKKS, BFV and BGV) and encrypted predictions with
+   Apple silicon Macs), where the [tests of every scheme](https://github.com/enkando/any-seal/blob/main/tests) (CKKS, BFV and BGV) and encrypted predictions with
    ckksml must pass.
 
 A version tag publishes the wheels only if every build and every test passed.
-[.github/workflows/upstream.yml](https://github.com/kanokobo/any-seal/blob/main/.github/workflows/upstream.yml) checks for new releases of SEAL and SEAL-Python every
+[.github/workflows/upstream.yml](https://github.com/enkando/any-seal/blob/main/.github/workflows/upstream.yml) checks for new releases of SEAL and SEAL-Python every
 week, and builds and tests them on a branch.
 
 ## Building locally
@@ -103,6 +103,6 @@ pytest tests
 
 ## License
 
-The packaging in this repository is under the [BSD 2-Clause License](https://github.com/kanokobo/any-seal/blob/main/LICENSE). The wheels contain Microsoft SEAL and
+The packaging in this repository is under the [BSD 2-Clause License](https://github.com/enkando/any-seal/blob/main/LICENSE). The wheels contain Microsoft SEAL and
 SEAL-Python (MIT) and code of pybind11 (BSD 3-Clause). Their license texts, and the notices of the code SEAL
-includes, are in [licenses](https://github.com/kanokobo/any-seal/blob/main/licenses) and inside each wheel.
+includes, are in [licenses](https://github.com/enkando/any-seal/blob/main/licenses) and inside each wheel.
