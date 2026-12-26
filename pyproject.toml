@@ -1,0 +1,65 @@
+[build-system]
+requires = ["scikit-build-core>=0.11", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "ckksml-seal"
+version = "4.7.3"
+description = "The Microsoft SEAL Python bindings as portable wheels for Linux, Windows and macOS, used by ckksml"
+readme = "README.md"
+license = "BSD-2-Clause AND MIT AND BSD-3-Clause"
+license-files = ["LICENSE", "licenses/*"]
+authors = [{ name = "Bryan Kano Ferreira" }]
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+keywords = ["homomorphic encryption", "fhe", "ckks", "seal"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.urls]
+Homepage = "https://ckksml.org"
+Source = "https://github.com/ckksml/ckksml-seal"
+"Microsoft SEAL" = "https://github.com/microsoft/SEAL"
+"SEAL-Python" = "https://github.com/Huelse/SEAL-Python"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+cmake.build-type = "Release"
+wheel.packages = ["src/ckksml_seal"]
+sdist.exclude = ["build-src"]
+
+[tool.cibuildwheel]
+build = "cp312-* cp313-* cp314-*"
+skip = ["*-musllinux_*", "cp3??t-*"]
+build-verbosity = 1
+before-all = "python ci/build_seal.py"
+test-requires = ["pytest", "numpy"]
+test-sources = ["tests"]
+test-command = "python -m pytest -q tests"
+
+[tool.cibuildwheel.linux]
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
+environment = { SEAL_PREFIX = "/opt/seal", CMAKE_PREFIX_PATH = "/opt/seal" }
+
+[tool.cibuildwheel.macos]
+environment = { SEAL_PREFIX = "$HOME/seal", CMAKE_PREFIX_PATH = "$HOME/seal", MACOSX_DEPLOYMENT_TARGET = "11.0" }
+
+[tool.cibuildwheel.windows]
+archs = ["AMD64"]
+environment = { SEAL_PREFIX = "C:/seal", CMAKE_PREFIX_PATH = "C:/seal" }
+# copies the C++ runtime (msvcp140.dll), which Python does not ship, into the wheel
+before-build = "pip install delvewheel"
+repair-wheel-command = "delvewheel repair -w {dest_dir} {wheel}"
