@@ -17,7 +17,17 @@ the same bindings, on a newer release of SEAL, for more systems:
 ## Why this package exists
 
 We made it for the ckksml project, so that ckksml runs on more platforms without waiting for the official packages
-to cover them. If it is useful to you or your project, feel free to use it.
+to cover them. It does not depend on ckksml, so it may be useful to you too:
+
+- **SEAL in Python on Linux ARM64 and Intel Macs**, without compiling anything.
+- **A recent SEAL**: its bug fixes and faster operations, with the API of `seal-python`.
+- **Teaching and workshops**: one `pip install` for a class with different computers.
+- **Continuous integration**: tests of a SEAL project on several systems, without building SEAL in each job.
+- **ARM servers and boards**, such as AWS Graviton or a 64-bit Raspberry Pi OS.
+- **Any SEAL scheme**: everything in SEAL-Python is included, so BFV and BGV as well as CKKS.
+
+Feel free to use it in your project. If it helps you, please leave a star on this repository: it helps other people
+find it.
 
 It is not always identical to the official packages: it may combine newer releases, as it does now with SEAL-Python
 4.4.0 on SEAL 4.7.3, and when something does not yet build or work on one of the platforms, we may patch it here
