@@ -60,7 +60,9 @@ jobs:
           - { arch: x86_64, os: ubuntu-24.04, image: "python:3.12-slim-bullseye" }
           - { arch: x86_64, os: ubuntu-24.04, image: "python:3.13-slim-bookworm" }
           - { arch: x86_64, os: ubuntu-24.04, image: "python:3.14-slim-trixie" }
+          - { arch: aarch64, os: ubuntu-24.04-arm, image: "python:3.12-slim-bullseye" }
           - { arch: aarch64, os: ubuntu-24.04-arm, image: "python:3.13-slim-bookworm" }
+          - { arch: aarch64, os: ubuntu-24.04-arm, image: "python:3.14-slim-trixie" }
     defaults:
       run:
         shell: bash
