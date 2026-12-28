@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "any-seal"
-version = "4.7.3"
+version = "4.7.3.post1"
 description = "Microsoft SEAL for Python on Linux, Windows and macOS (not an official SEAL package)"
 readme = "README.md"
 license = "BSD-2-Clause AND MIT AND BSD-3-Clause"
